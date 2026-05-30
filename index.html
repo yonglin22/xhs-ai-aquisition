@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小红书 AI 获客工具 | 硅基生命科技</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --card-bg: #fff0f5;
+        --xhs-red: #ff2442;
+        --text-main: #1f1f1f;
+        --text-sub: #555;
+        --line-soft: #ffd7e2;
+        --grad-a: #ff6b9d;
+        --grad-b: #ffd700;
+        --shadow-soft: 0 10px 24px rgba(255, 36, 66, 0.12);
+        --shadow-strong: 0 14px 34px rgba(255, 36, 66, 0.2);
+        --radius-lg: 16px;
+        --radius-md: 12px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Noto Sans CJK SC",
+          "Microsoft YaHei",
+          sans-serif;
+        background: radial-gradient(circle at 100% 0%, #fff7fa 0%, var(--bg) 32%);
+        color: var(--text-main);
+      }
+
+      .container {
+        width: min(1120px, 92vw);
+        margin: 0 auto;
+        padding: 24px 0 42px;
+      }
+
+      .hero {
+        background:
+          linear-gradient(120deg, rgba(255, 107, 157, 0.1), rgba(255, 215, 0, 0.12)),
+          #fff;
+        border: 1px solid #ffe6ee;
+        border-radius: 22px;
+        padding: 30px 22px;
+        box-shadow: 0 8px 24px rgba(255, 36, 66, 0.08);
+      }
+
+      .hero h1 {
+        margin: 0;
+        line-height: 1.25;
+        font-size: clamp(26px, 5.8vw, 42px);
+        letter-spacing: 0.2px;
+      }
+
+      .highlight {
+        background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero p {
+        margin: 14px 0 0;
+        color: var(--text-sub);
+        font-size: clamp(14px, 3.4vw, 17px);
+      }
+
+      .audience-tags {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .audience-tags span {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid #ffd5e2;
+        color: #ab1d39;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      section {
+        margin-top: 24px;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 12px;
+        font-size: 21px;
+      }
+
+      .flow-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .flow-card {
+        position: relative;
+        border-radius: var(--radius-lg);
+        padding: 16px 16px 18px;
+        background: var(--card-bg);
+        border: 1px solid #ffdbe6;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .flow-card:hover,
+      .account-card:hover,
+      .price-card:hover,
+      .metric-card:hover {
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .flow-card::after {
+        content: "→";
+        position: absolute;
+        right: -12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid #ffd5e2;
+        color: var(--xhs-red);
+        font-weight: 900;
+      }
+
+      .flow-card:last-child::after {
+        display: none;
+      }
+
+      .flow-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .icon-badge {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        border: 1px solid #ffd5e2;
+        font-size: 19px;
+      }
+
+      .flow-step {
+        font-weight: 700;
+        color: var(--xhs-red);
+      }
+
+      .flow-desc {
+        margin: 0;
+        color: #3a3a3a;
+        line-height: 1.55;
+      }
+
+      .accounts-grid,
+      .pricing-grid,
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .account-card,
+      .price-card,
+      .metric-card {
+        background: var(--card-bg);
+        border: 1px solid #ffdbe6;
+        border-radius: var(--radius-lg);
+        padding: 16px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .account-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .xhs-app-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #ff2442 10%, #ff6b9d 70%);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        box-shadow: 0 8px 18px rgba(255, 36, 66, 0.25);
+      }
+
+      .account-title {
+        margin: 0;
+        font-size: 18px;
+      }
+
+      .account-note {
+        margin: 8px 0 0;
+        color: var(--text-sub);
+        line-height: 1.55;
+      }
+
+      .price-card {
+        position: relative;
+      }
+
+      .price-level {
+        margin: 0;
+        font-size: 20px;
+      }
+
+      .price-value {
+        margin: 6px 0;
+        font-size: 30px;
+        font-weight: 800;
+        color: var(--xhs-red);
+      }
+
+      .price-range {
+        margin: 0;
+        color: var(--text-sub);
+      }
+
+      .price-card.recommended {
+        border: 2px solid var(--xhs-red);
+        background: linear-gradient(180deg, #fff3f8 0%, #fff0f5 100%);
+        box-shadow: var(--shadow-strong);
+      }
+
+      .recommend-tag {
+        position: absolute;
+        top: -12px;
+        right: 12px;
+        background: var(--xhs-red);
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .metric-card {
+        text-align: center;
+        background: #fff;
+      }
+
+      .metric-number {
+        margin: 0;
+        font-size: clamp(26px, 6.8vw, 34px);
+        color: var(--xhs-red);
+        font-weight: 800;
+      }
+
+      .metric-label {
+        margin: 6px 0 0;
+        color: var(--text-sub);
+        font-size: 14px;
+      }
+
+      .cta-wrap {
+        margin-top: 30px;
+        text-align: center;
+      }
+
+      .cta-btn {
+        border: 0;
+        color: #fff;
+        background: linear-gradient(90deg, var(--xhs-red), #ff6b9d 65%, #ff8a55);
+        border-radius: 999px;
+        padding: 14px 26px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 12px 26px rgba(255, 36, 66, 0.28);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .cta-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 30px rgba(255, 36, 66, 0.33);
+      }
+
+      .footnote {
+        margin-top: 12px;
+        text-align: center;
+        color: #888;
+        font-size: 13px;
+      }
+
+      @media (min-width: 760px) {
+        .container {
+          padding-top: 34px;
+          padding-bottom: 54px;
+        }
+
+        .flow-grid {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+
+        .accounts-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .pricing-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .metrics-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 759px) {
+        .flow-card::after {
+          right: 50%;
+          top: auto;
+          bottom: -14px;
+          transform: translateX(50%) rotate(90deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>小红书 AI 获客工具 ✨ <span class="highlight">硅基生命科技</span></h1>
+        <p>
+          为小红书刚开店商家、本地生活服务、职场打工人、创业者打造的一站式 AI 自动化获客引擎
+        </p>
+        <div class="audience-tags">
+          <span>小红书新商家</span>
+          <span>本地生活服务</span>
+          <span>职场打工人</span>
+          <span>创业者</span>
+        </div>
+      </header>
+
+      <section>
+        <h2 class="section-title">核心优势：5 步自动化获客流水线 ✨</h2>
+        <div class="flow-grid">
+          <article class="flow-card">
+            <div class="flow-top">
+              <div class="icon-badge">📊</div>
+              <div class="flow-step">Step 1</div>
+            </div>
+            <p class="flow-desc">AI 抓取小红书用户信息，自动同步到飞书多维表格。</p>
+          </article>
+          <article class="flow-card">
+            <div class="flow-top">
+              <div class="icon-badge">💬</div>
+              <div class="flow-step">Step 2</div>
+            </div>
+            <p class="flow-desc">AI 自动引流到目标笔记下，精准 @ 目标用户。</p>
+          </article>
+          <article class="flow-card">
+            <div class="flow-top">
+              <div class="icon-badge">🧠</div>
+              <div class="flow-step">Step 3</div>
+            </div>
+            <p class="flow-desc">AI 自动选题引擎，结合 105 提示词 + 8 模块知识库。</p>
+          </article>
+          <article class="flow-card">
+            <div class="flow-top">
+              <div class="icon-badge">✍</div>
+              <div class="flow-step">Step 4</div>
+            </div>
+            <p class="flow-desc">AI 爆文仿写：分析结构、提取观点、生成 400-600 字口语文案。</p>
+          </article>
+          <article class="flow-card">
+            <div class="flow-top">
+              <div class="icon-badge">🖼</div>
+              <div class="flow-step">Step 5</div>
+            </div>
+            <p class="flow-desc">AI 配图生成，保存草稿箱，一键分发多账号矩阵。</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">账号矩阵：3 个</h2>
+        <div class="accounts-grid">
+          <article class="account-card">
+            <div class="account-header">
+              <div class="xhs-app-icon">小红书</div>
+              <h3 class="account-title">AI效率日记</h3>
+            </div>
+            <p class="account-note">定位：AI 工具合集，沉淀效率方法与实操清单。</p>
+          </article>
+          <article class="account-card">
+            <div class="account-header">
+              <div class="xhs-app-icon">小红书</div>
+              <h3 class="account-title">AI搞钱日记n8c</h3>
+            </div>
+            <p class="account-note">定位：副业变现，精选优质工具推荐与变现实例。</p>
+          </article>
+          <article class="account-card">
+            <div class="account-header">
+              <div class="xhs-app-icon">小红书</div>
+              <h3 class="account-title">硅基生命科技</h3>
+            </div>
+            <p class="account-note">定位：AI 工具研究，构建系统化获客增长打法。</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">阶梯定价 💰</h2>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3 class="price-level">起步版</h3>
+            <p class="price-value">50 元/条</p>
+            <p class="price-range">100-200 条/月</p>
+          </article>
+          <article class="price-card recommended">
+            <span class="recommend-tag">🔥推荐</span>
+            <h3 class="price-level">推荐版</h3>
+            <p class="price-value">35 元/条</p>
+            <p class="price-range">201-500 条/月</p>
+          </article>
+          <article class="price-card">
+            <h3 class="price-level">企业版</h3>
+            <p class="price-value">25 元/条</p>
+            <p class="price-range">500 条以上，API 对接 + 私有化部署</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">核心数据</h2>
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <p class="metric-number">30+</p>
+            <p class="metric-label">日均到店</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-number">50 元</p>
+            <p class="metric-label">起步单价</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-number">25 元</p>
+            <p class="metric-label">企业单价</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-number">3 天</p>
+            <p class="metric-label">交付周期</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-wrap">
+        <button class="cta-btn" type="button">立即咨询 💬 获取演示网站</button>
+        <p class="footnote">硅基生命科技 · 小红书 AI 自动化获客解决方案</p>
+      </section>
+    </main>
+  </body>
+</html>
